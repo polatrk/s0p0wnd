@@ -1,0 +1,35 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "build",
+      "type": "shell",
+      "command": "mkdir -p client/build && x86_64-w64-mingw32-gcc -g -O0 -static -Wall client/main.c -o client/build/prog.exe -lws2_32",
+      "problemMatcher": ["$gcc"],
+      "group": { "kind": "build", "isDefault": true }
+    },
+    {
+      "label": "deploy",
+      "type": "shell",
+      "command": "ssh win 'taskkill /F /IM gdbserver.exe /IM prog.exe' >/dev/null 2>&1; scp client/build/prog.exe win:dev/prog.exe",
+      "dependsOn": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "gdbserver",
+      "type": "shell",
+      "command": "ssh -n win 'C:\\msys64\\ucrt64\\bin\\gdbserver.exe :1234 C:\\Users\\lab\\dev\\prog.exe'",
+      "dependsOn": "deploy",
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "gdbserver",
+        "pattern": [{ "regexp": ".", "file": 1, "location": 2, "message": 3 }],
+        "background": {
+          "activatesOnStart": true,
+          "beginsPattern": "Process",
+          "endsPattern": "Listening on port"
+        }
+      }
+    }
+  ]
+}
