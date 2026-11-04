@@ -18,15 +18,14 @@
     {
       "label": "gdbserver",
       "type": "shell",
-      "command": "ssh -n win 'C:\\msys64\\ucrt64\\bin\\gdbserver.exe :1234 C:\\Users\\lab\\dev\\prog.exe'",
+      "command": "ssh -n win 'C:\\msys64\\ucrt64\\bin\\gdbserver.exe 0.0.0.0:1234 C:\\Users\\lab\\dev\\prog.exe'",
       "dependsOn": "deploy",
       "isBackground": true,
       "problemMatcher": {
-        "owner": "gdbserver",
-        "pattern": [{ "regexp": ".", "file": 1, "location": 2, "message": 3 }],
+        "pattern": { "regexp": "^(.*)$", "file": 1, "location": 1, "message": 1 },
         "background": {
-          "activatesOnStart": true,
-          "beginsPattern": "Process",
+          "activeOnStart": true,
+          "beginsPattern": ".",
           "endsPattern": "Listening on port"
         }
       }
