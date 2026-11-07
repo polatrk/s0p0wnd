@@ -1,25 +1,10 @@
 {
-    "configurations": [
-        {
-            "name": "linux-gcc-x64",
-            "includePath": [
-                "${workspaceFolder}/**"
-            ],
-            "compilerPath": "/usr/bin/x86_64-w64-mingw32-gcc",
-            "cStandard": "${default}",
-            "cppStandard": "${default}",
-            "intelliSenseMode": "windows-gcc-x64",
-            "compilerArgs": [
-                ""
-            ]
-        },
-        {
-            "name": "MinGW Windows",
-            "compilerPath": "/usr/bin/x86_64-w64-mingw32-gcc",
-            "intelliSenseMode": "windows-gcc-x64",
-            "cStandard": "c17",
-            "includePath": ["${workspaceFolder}/**"]
-        }
-    ],
-    "version": 4
+  "configurations": [{
+    "name": "MinGW Windows",
+    "compilerPath": "/usr/bin/x86_64-w64-mingw32-gcc",
+    "intelliSenseMode": "windows-gcc-x64",
+    "cStandard": "c17",
+    "includePath": ["${workspaceFolder}/**"]
+  }],
+  "version": 4
 }

