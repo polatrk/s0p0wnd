@@ -270,3 +270,14 @@ les ports 22, 1234 (et 3389 pour RDP).
 - **Snapshot Proxmox** une fois tout configuré (VM → Snapshots → Take Snapshot)
   pour revenir à un état propre en un clic.
 - `OutputDebugStringA()` + **DebugView** (Sysinternals) pour tracer sans console.
+
+# si erreur reponse vide:
+```
+ssh win "taskkill /F /IM gdbserver.exe /IM prog.exe"
+ssh win "netstat -ano | findstr 1234"
+```
+# voir si le terminal est admin
+`([Security.Principal.WindowsPrincipal] [Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)`
+
+# pour compiler le service revserse shell
+`x86_64-w64-mingw32-gcc ./client/svc_reverse_shell.c -o rev.exe -mconsole -ladvapi32 -lws2_32`

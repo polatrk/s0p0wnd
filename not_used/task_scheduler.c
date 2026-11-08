@@ -94,6 +94,33 @@ void createTask(wchar_t* destFileLocation){
         return EXIT_FAILURE;
     }
 
+    // create the principal for the task (to have the highest privileges)
+    IPrincipal* pPrincipal = NULL; 
+    hr = ITaskDefinition_get_Principal(pTask, &pPrincipal);
+    if(FAILED(hr)){
+        printf("\n failed to create thje principal : %x", hr);
+        ITaskFolder_Release(pRootFolder);
+        ITaskDefinition_Release(pTask);
+        CoUninitialize();
+        return EXIT_FAILURE;
+    }
+
+    // define how thr principal get the privileges
+    hr = IPrincipal_put_LogonType(pPrincipal, TASK_LOGON_INTERACTIVE_TOKEN);
+    if(FAILED(hr))
+        printf("\n failed to put principal's logon type : %x", hr);
+
+    // set run level to the highest possible
+    hr = IPrincipal_put_RunLevel(pPrincipal, TASK_RUNLEVEL_HIGHEST);
+    IPrincipal_Release(pPrincipal);
+    if(FAILED(hr)){
+        printf("\n failed to set run level : %x", hr);
+        ITaskFolder_Release(pRootFolder);
+        ITaskDefinition_Release(pTask);
+        CoUninitialize();
+        return EXIT_FAILURE;
+    }
+
     // create the settings for the task
     ITaskSettings* pSettings = NULL;
     hr = ITaskDefinition_get_Settings(pTask, &pSettings);
@@ -127,7 +154,7 @@ void createTask(wchar_t* destFileLocation){
         return 1;
     }
 
-    // add logoin trigger to the taskl
+    // add booot trigger to the taskl
     ITrigger* pTrigger = NULL;
     hr = ITriggerCollection_Create(pTriggerCollection, TASK_TRIGGER_LOGON, &pTrigger);
     if(FAILED(hr)){
@@ -201,8 +228,6 @@ void createTask(wchar_t* destFileLocation){
 
     VARIANT varPrincipal;
     VariantInit(&varPrincipal);
-    varPrincipal.vt = VT_BSTR;
-    varPrincipal.bstrVal = SysAllocString(L"S-1-5-32-544");
 
     VARIANT varPassword;
     VariantInit(&varPassword);
@@ -220,7 +245,7 @@ void createTask(wchar_t* destFileLocation){
         TASK_CREATE_OR_UPDATE,
         varPrincipal,
         varPassword,
-        TASK_LOGON_GROUP,
+        TASK_LOGON_INTERACTIVE_TOKEN,
         varSddl,
         (void**)&pRegisteredTask
     );
@@ -233,5 +258,10 @@ void createTask(wchar_t* destFileLocation){
     ITaskDefinition_Release(pTask);
     IRegisteredTask_Release(pRegisteredTask);
     CoUninitialize();
+
+    if(FAILED(hr)){
+        printf("\n failed to register task definition : %x", hr);
+        return EXIT_FAILURE;
+    }
     return EXIT_SUCCESS;
 }
