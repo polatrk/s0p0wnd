@@ -1,0 +1,10 @@
+{
+  "configurations": [{
+    "name": "MinGW Windows",
+    "compilerPath": "/usr/bin/x86_64-w64-mingw32-gcc",
+    "intelliSenseMode": "windows-gcc-x64",
+    "cStandard": "c17",
+    "includePath": ["${workspaceFolder}/**"]
+  }],
+  "version": 4
+}
