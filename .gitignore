@@ -1,3 +1,4 @@
 ./client/build/*
 main.exe
 rev.exe
+venv
