@@ -10,7 +10,7 @@
 WSADATA wsaData;
 SOCKET Winsock;
 struct sockaddr_in hax; 
-char ip_addr[16] = "192.168.1.25"; 
+char ip_addr[16] = "192.168.56.1"; 
 char port[6] = "7777";            
 
 STARTUPINFO si;

