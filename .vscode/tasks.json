@@ -32,7 +32,7 @@
     {
       "label": "gdbserver",
       "type": "shell",
-      "command": "ssh -n win 'schtasks /Create /TN gdbs /TR \"C:\\msys64\\ucrt64\\bin\\gdbserver.exe 0.0.0.0:1234 C:\\Users\\lab\\dev\\prog.exe\" /SC ONCE /ST 00:00 /RL HIGHEST /IT /F && schtasks /Run /TN gdbs'; sleep 1",      "dependsOn": "deploy",
+      "command": "ssh -n win 'schtasks /Create /TN gdbs /TR \"C:\\msys64\\ucrt64\\bin\\gdbserver.exe 0.0.0.0:1234 C:\\Users\\test\\dev\\prog.exe\" /SC ONCE /ST 00:00 /RL HIGHEST /IT /F && schtasks /Run /TN gdbs'; sleep 1",      "dependsOn": "deploy",
       "problemMatcher": []
     },
     {
