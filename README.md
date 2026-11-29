@@ -16,7 +16,7 @@ Compilation sur Ubuntu avec MinGW, exécution et débogage sur une VM Windows
 ┌────────────── Ubuntu ──────────────┐        ┌──────── VM Windows (Proxmox) ───────┐
 │  VS Code (F5)                       │        │                                     │
 │   ├─ x86_64-w64-mingw32-gcc  (build)│        │  OpenSSH Server  (reçoit le .exe)   │
-│   ├─ scp  (deploy) ─────────────────┼── SSH ─┼─▶ C:\Users\lab\dev\prog.exe         │
+│   ├─ scp  (deploy) ─────────────────┼── SSH ─┼─▶ C:\Users\test\dev\prog.exe         │
 │   └─ x86_64-w64-mingw32-gdb ────────┼─ 1234 ─┼─▶ gdbserver.exe (exécute + debug)   │
 └─────────────────────────────────────┘        └─────────────────────────────────────┘
 ```
@@ -26,8 +26,8 @@ Compilation sur Ubuntu avec MinGW, exécution et débogage sur une VM Windows
 | Variable           | Valeur dans ce guide          |
 | ------------------ | ----------------------------- |
 | IP de la VM        | `192.168.1.36`                |
-| Utilisateur Windows| `lab` (**administrateur**)    |
-| Dossier de dépôt   | `C:\Users\lab\dev`            |
+| Utilisateur Windows| `test` (**administrateur**)    |
+| Dossier de dépôt   | `C:\Users\test\dev`            |
 | Port gdbserver     | `1234`                        |
 
 ---
@@ -42,7 +42,7 @@ Compilation sur Ubuntu avec MinGW, exécution et débogage sur une VM Windows
    - Disks : bus SCSI, 64 Go — CPU : type `host`, 4 cœurs — RAM : 8192 Mo
    - Network : bridge `vmbr0`, modèle VirtIO
 3. **Installer Windows** : au choix du disque → « Charger un pilote » → `vioscsi\w11\amd64`,
-   puis `NetKVM\w11\amd64` pour le réseau. Créer l'utilisateur `lab`.
+   puis `NetKVM\w11\amd64` pour le réseau. Créer l'utilisateur `test`.
 4. **Finaliser** : lancer `virtio-win-guest-tools.exe` depuis le CD virtio.
    **Activer Internet** et **fixer l'IP** (réservation DHCP ou IP statique).
 
@@ -63,7 +63,7 @@ New-NetFirewallRule -DisplayName "SSH"       -Direction Inbound -Protocol TCP -L
 New-NetFirewallRule -DisplayName "gdbserver" -Direction Inbound -Protocol TCP -LocalPort 1234 -Action Allow
 
 # Dossier de dépôt du .exe
-mkdir C:\Users\lab\dev
+mkdir C:\Users\test\dev
 ```
 
 > Si `Add-WindowsCapability` échoue avec `0x80240438`, c'est que la VM n'a pas
@@ -106,7 +106,7 @@ ssh-keygen -t ed25519
 cat ~/.ssh/id_ed25519.pub   # copier la ligne 'ssh-ed25519 ...'
 ```
 
-Dans la VM (PowerShell **admin**), coller la clé. Comme `lab` est administrateur,
+Dans la VM (PowerShell **admin**), coller la clé. Comme `test` est administrateur,
 Windows lit les clés dans un fichier **spécial** (pas `~\.ssh`) :
 
 ```powershell
@@ -119,10 +119,10 @@ Raccourci côté Ubuntu — `~/.ssh/config` :
 ```
 Host win
     HostName 192.168.1.36
-    User lab
+    User test
 ```
 
-Test : `ssh win` doit ouvrir `C:\Users\lab>` **sans mot de passe**.
+Test : `ssh win` doit ouvrir `C:\Users\test>` **sans mot de passe**.
 (Ne pas tester avec `ping` : Windows le bloque par défaut.)
 
 ---
@@ -170,7 +170,7 @@ Extension requise : **C/C++** (`ms-vscode.cpptools`).
     {
       "label": "gdbserver",
       "type": "shell",
-      "command": "ssh -n win 'C:\\msys64\\ucrt64\\bin\\gdbserver.exe 0.0.0.0:1234 C:\\Users\\lab\\dev\\prog.exe'",
+      "command": "ssh -n win 'C:\\msys64\\ucrt64\\bin\\gdbserver.exe 0.0.0.0:1234 C:\\Users\\test\\dev\\prog.exe'",
       "dependsOn": "deploy",
       "isBackground": true,
       "problemMatcher": {
@@ -228,7 +228,7 @@ Navigation : **F10** ligne suivante · **F11** entrer · **Shift+F11** sortir ·
 ```bash
 x86_64-w64-mingw32-gcc -O2 -static client/main.c -o client/build/prog.exe -lws2_32 \
   && scp client/build/prog.exe win:dev/prog.exe \
-  && ssh win 'C:\Users\lab\dev\prog.exe'
+  && ssh win 'C:\Users\test\dev\prog.exe'
 ```
 
 ### Options de compilation
