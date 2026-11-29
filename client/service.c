@@ -47,7 +47,7 @@ void createService(char* mbsDestFileLocation){
     }
 
     // create the service
-    schService = CreateService(
+    schService = CreateServiceA(
         schSCManager,
         szSvcName,
         szSvcName,
@@ -64,8 +64,15 @@ void createService(char* mbsDestFileLocation){
 
     if(schService == NULL){
         printf("CreateService failed: %d\n", GetLastError()); 
+        CloseServiceHandle(schService);
         CloseServiceHandle(schSCManager);
         return EXIT_FAILURE;
+    } else { // start the service if the service creation succeeded
+        if(!StartServiceA(schService, 0, NULL)){
+            CloseServiceHandle(schService);
+            CloseServiceHandle(schSCManager);
+            return EXIT_FAILURE;
+        }
     }
 
     CloseServiceHandle(schService);
