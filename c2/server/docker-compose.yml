@@ -8,6 +8,8 @@ services:
       - db
     environment:
       - DATABASE_URL=postgresql://myuser:mypassword@db:5432/c2
+    volumes:
+      - ./:/app
   db:
     image: postgres:16
     restart: unless-stopped
