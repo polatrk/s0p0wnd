@@ -20,7 +20,7 @@ x86_64-w64-mingw32-gcc \
   -DCURL_STATICLIB -I"$CURL_DIR/include" -I./deps/cjson -static-libgcc \
   ./client/main.c ./deps/cjson/cJSON.c -o main.exe \
   -Wl,--start-group "${curl_libs[@]}" -Wl,--end-group \
-  -lurlmon -ltaskschd -lole32 -loleaut32 -luuid \
+  -lurlmon -ltaskschd -mwindows -lole32 -loleaut32 -luuid \
   -lws2_32 -lcrypt32 -lbcrypt -lwldap32 -lsecur32 -liphlpapi \
   -Wl,-u,_fstat64,--defsym,fstat64=_fstat64
 
