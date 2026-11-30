@@ -280,4 +280,7 @@ ssh win "netstat -ano | findstr 1234"
 `([Security.Principal.WindowsPrincipal] [Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)`
 
 # pour compiler le service revserse shell
-`x86_64-w64-mingw32-gcc ./client/svc_reverse_shell.c -o rev.exe -mconsole -ladvapi32 -lws2_32`
+`bash buildall.sh`
+
+# a lancer avant de debug
+`ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:1234:127.0.0.1:1234 win`

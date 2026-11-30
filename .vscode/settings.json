@@ -56,5 +56,8 @@
   "C_Cpp_Runner.showCompilationTime": false,
   "C_Cpp_Runner.useLinkTimeOptimization": false,
   "C_Cpp_Runner.msvcSecureNoWarnings": false,
-  "debug.onTaskErrors": "abort"
+  "debug.onTaskErrors": "abort",
+  "python-envs.defaultEnvManager": "ms-python.python:system",
+  "cmake.sourceDirectory": "/home/polatrk/Desktop/Projects/T-Virology/deps/cjson",
+  "cmake.ignoreCMakeListsMissing": true
 }
