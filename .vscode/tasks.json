@@ -4,7 +4,8 @@
     {
       "label": "build",
       "type": "shell",
-      "command": "mkdir -p client/build && x86_64-w64-mingw32-gcc -g -O0 -static -Wall client/main.c -o client/build/prog.exe -lws2_32 -lole32 -loleaut32 -luuid -ltaskschd",
+      "command": "mkdir -p client/build && bash buildall_debug.sh",
+      "args": ["-n", "${workspaceFolder}/build.sh"],
       "problemMatcher": [],
       "group": { "kind": "build", "isDefault": true }
     },

@@ -1,1 +1,4 @@
 flask
+flask-sqlalchemy
+Flask-Migrate
+psycopg2-binary
