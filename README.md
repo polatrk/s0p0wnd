@@ -281,3 +281,6 @@ ssh win "netstat -ano | findstr 1234"
 
 # pour compiler le service revserse shell
 `bash buildall.sh`
+
+# a lancer avant de debug
+`ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:1234:127.0.0.1:1234 win`

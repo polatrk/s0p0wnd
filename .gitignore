@@ -2,7 +2,7 @@
 main.exe
 rev.exe
 venv
-
+__pycache__/
 
 # Dépendances
 node_modules/
