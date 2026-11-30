@@ -1,5 +1,6 @@
 #include <curl/curl.h>
 #include <cJSON.h>
+#include "uuid4.c"
 
 char* registerMachineUrl = "http://192.168.56.1:8888/machine";
 
@@ -33,9 +34,19 @@ int registerMachine()
     struct curl_slist *headers = NULL;
 
 
+    UUID4_STATE_T state;
+    UUID4_T uuid;
+
+    uuid4_seed(&state);
+    uuid4_gen(&state, &uuid);
+
+    char uuidBuffer[UUID4_STR_BUFFER_SIZE];
+    if (!uuid4_to_s(uuid, uuidBuffer, sizeof(uuidBuffer)))
+        return EXIT_FAILURE;
+
     root = cJSON_CreateObject();
-    cJSON_AddStringToObject(root, "state", TRUE);
-    cJSON_AddStringToObject(root, "ip", "1.1.1.1");
+    cJSON_AddStringToObject(root, "state", "conected");
+    cJSON_AddStringToObject(root, "uuid", uuidBuffer);
 
     json = cJSON_PrintUnformatted(root);
 
@@ -63,5 +74,4 @@ int registerMachine()
     curl_easy_cleanup(curl);
     cJSON_Delete(root);
     free(json);
-    return EXIT_FAILURE;
 }
