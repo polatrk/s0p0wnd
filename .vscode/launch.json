@@ -1,0 +1,40 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug sur VM Windows",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/client/build/prog.exe",
+      "cwd": "${workspaceFolder}/client",
+      "MIMode": "gdb",
+      "miDebuggerPath": "/usr/bin/x86_64-w64-mingw32-gdb",
+      "miDebuggerServerAddress": "127.0.0.1:1234",
+      "stopAtEntry": true,
+      "preLaunchTask": "gdbserver",
+      "postDebugTask": "stop-gdbserver",
+      "setupCommands": [
+        { "text": "-enable-pretty-printing", "ignoreFailures": true }
+      ]
+    },
+    {
+      "name": "C/C++ Runner: Debug Session",
+      "type": "cppdbg",
+      "request": "launch",
+      "args": [],
+      "stopAtEntry": false,
+      "externalConsole": false,
+      "cwd": "/home/polatrk/Projects/T-Virology",
+      "program": "/home/polatrk/Projects/T-Virology/build/Debug/outDebug",
+      "MIMode": "gdb",
+      "miDebuggerPath": "gdb",
+      "setupCommands": [
+        {
+          "description": "Enable pretty-printing for gdb",
+          "text": "-enable-pretty-printing",
+          "ignoreFailures": true
+        }
+      ]
+    }
+  ]
+}

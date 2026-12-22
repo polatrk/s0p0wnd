@@ -1,0 +1,17 @@
+{
+    "configurations": [
+        {
+            "name": "linux-gcc-x64",
+            "compilerPath": "/usr/bin/x86_64-w64-mingw32-gcc",
+            "intelliSenseMode": "linux-gcc-x64",
+            "cStandard": "${default}",
+            "includePath": [
+                "${workspaceFolder}/**",
+                "${env:HOME}/Downloads/curl-8.23.0_10-win64-mingw/include",
+                "${workspaceFolder}/deps/cjson"
+            ],
+            "cppStandard": "${default}"
+        }
+    ],
+    "version": 4
+}
